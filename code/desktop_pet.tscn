@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b0r8ps824ckp8"]
+
+[ext_resource type="Texture2D" uid="uid://deqm2f6l5jvo6" path="res://assert/dragon-Sheet.png" id="2_l8dit"]
+[ext_resource type="Script" uid="uid://lax38wpuara3" path="res://code/desktop_pet.gd" id="2_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcvla"]
+atlas = ExtResource("2_l8dit")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ani7x"]
+atlas = ExtResource("2_l8dit")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oqtf3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcvla")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ani7x")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[node name="DesktopPet" type="Node2D" unique_id=1982818543]
+script = ExtResource("2_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1587394462]
+position = Vector2(64, 64)
+sprite_frames = SubResource("SpriteFrames_oqtf3")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.18547218
